@@ -19,8 +19,8 @@ test("timeline wrapper makes the brand area open Presentation and replaces all l
 test("presentation contains two executive scenes and avoids technical details", () => {
   const html = read("apresentacao/index.html");
   assert.equal((html.match(/class="scene"/g) || []).length, 2);
-  assert.match(html, /Conceito e finalidade/);
-  assert.match(html, /Delimitação do escopo/);
+  assert.match(html, /Conceito e Finalidade/);
+  assert.match(html, /Escopo e <span>evolução/);
   for (const term of ["Supabase", "Lovable", "OData", "Edge Function", "MTART", "MEINS", "EKGRP"]) {
     assert.equal(html.includes(term), false);
   }

@@ -1,22 +1,42 @@
 # Roteiro executivo do CDM
 
-## Cena 1 — Conceito e finalidade · 60 a 90 segundos
+## Conceito e Finalidade
 
-| Estado | Fala sugerida |
-| --- | --- |
-| 1. Para que o CDM existe | Antes da demonstração, quero mostrar como uma necessidade da área vira um cadastro oficial de material no SAP. O CDM organiza esse caminho e permite acompanhar o que acontece com cada pedido. |
-| 2. A necessidade nasce no negócio | Quem precisa do material começa pela pesquisa. Se o material que atende à necessidade já existe, a consulta ajuda a encontrá-lo. Quando é preciso abrir uma solicitação, o formulário orienta a área a informar o que conhece sobre o material. |
-| 3. Validação, aprovação e revisão | O fluxo aplica validações ao longo do processo. O aprovador verifica o pedido e pode solicitar correções. A revisão prepara o envio. Quando existe alguma pendência, o acompanhamento registra o que precisa acontecer antes de seguir. |
-| 4. Cadastro oficial no SAP | O cadastro oficial fica no SAP. O CDM acompanha a solicitação e o retorno do cadastro, mantém o histórico e oferece uma consulta simplificada para as informações usadas na rotina. |
+### Abertura
 
-## Cena 2 — Delimitação do escopo · 60 a 90 segundos
+Antes de demonstrar a ferramenta, quero contextualizar rapidamente o que é o CDM, qual é sua finalidade e até onde vai sua responsabilidade.
 
-| Estado | Fala sugerida |
-| --- | --- |
-| 1. Até onde o CDM atua | Hoje estamos falando de materiais. No CDM, a área pode pesquisar, solicitar e acompanhar. No fluxo, os responsáveis conferem e aprovam o que vai seguir para cadastro. |
-| 2. A divisão de responsabilidades | O CDM organiza esse trabalho e acompanha o retorno. O SAP guarda o cadastro oficial. A consulta do CDM atende às informações que a ferramenta disponibiliza e o SAP continua sendo a referência para consultas que exigem visões mais amplas. |
-| 3. Faturamento e notas fiscais | A Célula de Faturamento segue com seu fluxo de trabalho. Faturamento e emissão de notas fiscais estão fora do escopo do CDM, assim como as demais operações transacionais. |
-| 4. O dado mestre pode apoiar outras áreas | Um material que passou pelo CDM pode ser usado no faturamento. É o mesmo dado servindo a outro processo, com as responsabilidades de cada área preservadas. Agora vamos ver como isso aparece no dia a dia. |
+### Apresentação do CDM
+
+O CDM, Central de Dados Mestres, foi desenvolvido para simplificar e organizar o processo de cadastro no SAP. Atualmente, nosso foco está no cadastro de materiais.
+
+### Construção do fluxo
+
+A proposta é que a área de negócio consiga solicitar um material sem precisar dominar toda a complexidade do cadastro no SAP.
+
+Essa solicitação passa por um processo de validação e aprovação, até estar preparada para integração com o SAP.
+
+### Conexão com o SAP
+
+O SAP continua sendo nosso sistema oficial. O CDM funciona como um facilitador desse processo, trazendo padronização, controle e rastreabilidade desde a solicitação até o cadastro.
+
+## Escopo e evolução
+
+### Escopo atual
+
+Atualmente, o CDM está direcionado ao cadastro de materiais, dentro do domínio de MM. A ferramenta contempla desde a solicitação até a integração com o SAP, incluindo o acompanhamento e a consulta simplificada dos materiais.
+
+### Limites
+
+É importante destacar que a atuação do CDM está restrita à governança dos dados mestres. Ele não substitui o SAP e não se propõe a executar processos transacionais, incluindo o faturamento.
+
+### Roadmap
+
+Temos uma perspectiva de evolução dentro desse mesmo propósito, com a ampliação dos modelos de materiais, o aprimoramento das validações e, futuramente, a inclusão do cadastro de parceiros de negócios, o BP.
+
+### Transição
+
+Com esse escopo estabelecido, vou demonstrar como a ferramenta funciona atualmente.
 
 ## Demonstração · 3 a 5 minutos
 

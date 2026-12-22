@@ -14,13 +14,22 @@ test('duas cenas, oito estados e ida e volta com setas e passador', async () => 
     await page.goto(url);
     assert.equal(await page.locator('#stage .scene').count(), 2);
     assert.equal(await page.getByRole('img', { name: 'Juparanã' }).isVisible(), true);
-    assert.equal(await page.locator('.cdm-bootstrap-structure').count(), 1);
-    assert.equal(await page.locator('.governance svg').evaluate((svg) => svg.querySelector('style')), null);
+    assert.equal(await page.locator('.governance img').count(), 1);
+    assert.equal(await page.locator('.flow-item').count(), 4);
     for (let i = 1; i < 8; i++) {
       await page.keyboard.press(i % 2 ? 'PageDown' : 'ArrowRight');
       await waitStep(page, i);
       assert.equal(await page.locator('#scope').getAttribute('aria-hidden'), String(i < 4));
       assert.equal(await page.locator('#concept').getAttribute('aria-hidden'), String(i >= 4));
+      if (i === 1) assert.equal(await page.getByText('Solicitação', { exact: true }).isVisible(), false);
+      if (i === 2) {
+        assert.equal(await page.locator('.flow-bracket').isVisible(), true);
+        assert.equal(await page.locator('.endpoint').isVisible(), false);
+      }
+      if (i === 3) assert.equal(await page.locator('.endpoint').isVisible(), true);
+      if (i === 4 || i === 5) assert.equal(await page.locator('.scope-next').isVisible(), false);
+      if (i === 5) assert.equal(await page.locator('.scope-limit').isVisible(), true);
+      if (i === 6) assert.equal(await page.locator('.scope-next').isVisible(), true);
       await settle();
     }
     await page.keyboard.press('ArrowDown');
@@ -28,6 +37,15 @@ test('duas cenas, oito estados e ida e volta com setas e passador', async () => 
     for (let i = 6; i >= 0; i--) {
       await page.keyboard.press(i % 2 ? 'PageUp' : 'ArrowLeft');
       await waitStep(page, i);
+      if (i === 1) assert.equal(await page.getByText('Solicitação', { exact: true }).isVisible(), false);
+      if (i === 2) {
+        assert.equal(await page.locator('.flow-bracket').isVisible(), true);
+        assert.equal(await page.locator('.endpoint').isVisible(), false);
+      }
+      if (i === 3) assert.equal(await page.locator('.endpoint').isVisible(), true);
+      if (i === 4 || i === 5) assert.equal(await page.locator('.scope-next').isVisible(), false);
+      if (i === 5) assert.equal(await page.locator('.scope-limit').isVisible(), true);
+      if (i === 6) assert.equal(await page.locator('.scope-next').isVisible(), true);
       await settle();
     }
     assert.deepEqual(errors, []);
@@ -77,12 +95,12 @@ test('modo apresentador sincroniza notas, prévia e controles', async () => {
     await page.keyboard.press('Shift+s');
     const panel = await popupPromise;
     const errors = errorsOn(panel);
-    await panel.getByRole('heading', { name: 'Para que o CDM existe' }).waitFor();
+    await panel.getByRole('heading', { name: 'Abertura' }).waitFor();
     assert.equal(await page.locator('#presenter').isVisible(), false);
     await panel.frameLocator('#preview').locator('#stage[data-step="1"]').waitFor();
     await panel.getByRole('button', { name: 'Avançar' }).click();
     await waitStep(page, 1);
-    await panel.getByRole('heading', { name: 'A necessidade nasce no negócio' }).waitFor();
+    await panel.getByRole('heading', { name: 'Apresentação do CDM' }).waitFor();
     await panel.getByRole('button', { name: 'Tela preta' }).click();
     await page.locator('#blackout').waitFor();
     assert.equal(await panel.locator('#blackout').isVisible(), false);

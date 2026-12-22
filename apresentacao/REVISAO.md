@@ -16,7 +16,7 @@ Use a janela do palco no projetor e o painel no monitor de Pedro. Em tela única
 
 ## Design e fontes
 
-O fundo marfim, as margens e a assinatura Juparanã vêm do Workshop. Na primeira cena, o sinal amarelo acompanha o pedido e a geometria do BrandLoader atual, extraída do carregamento inicial do CDM, usa um ciclo de 1,6 s do anel e pulso independente do núcleo. A timeline controla avanço, pausa e reversão, e a marca fica parada durante a fala. Na segunda, o traço verde termina no SAP e o vínculo pontilhado representa apenas o uso do dado mestre pelo faturamento. As explicações ficam no roteiro e nas notas. SAP aparece em tipografia neutra conforme a [política de marca](https://www.sap.com/about/legal/trademark.html).
+A primeira cena apresenta um ciclo do BrandLoader original do CDM e, no avanço seguinte, mostra a assinatura sob o colchete que reúne solicitação, validação e aprovação. A linha chega ao SAP no último avanço. A segunda cena apresenta MM, marca o limite sobre faturamento e só então revela o roadmap de MM + BP. O último avanço retoma o foco em MM para a demonstração. O apresentador recebe o texto de Pedro nos oito momentos.
 
 O fluxo foi conferido no repositório funcional em `9503d6ac3c673816d03cae3f3cb5ef10cee686bb`, especialmente nos documentos de produto e escopo, aprovação e correções e consulta de materiais. O briefing condensa a ordem em quatro momentos. A fala explicita a revisão entre aprovação e envio, e as duas cenas preservam a divisão entre cadastro oficial e consulta simplificada.
 
@@ -26,7 +26,7 @@ A prévia privada usa Magistral da pasta indicada por Pedro. Para ativá-la loca
 
 ## Engenharia e revisão
 
-O Workshop de TI forneceu a base para o dimensionamento do palco, mapeamento do passador, diretor com timeline pausada e comunicação com o painel. A implementação usa a [licença padrão do GSAP](https://gsap.com/standard-license/). O bundle está em `assets/show.js`. A página estática usa caminhos relativos e pode ser servida pelo Pages a partir da raiz do repositório com o subcaminho `/cdm/apresentacao/`. A configuração efetiva precisa ser confirmada no GitHub antes de publicar. Na investigação, o endereço retornou 404 e a API de Pages também retornou 404 com a conta disponível.
+O Workshop de TI forneceu a base para o dimensionamento do palco, mapeamento do passador, diretor com timeline pausada e comunicação com o painel. A implementação usa a [licença padrão do GSAP](https://gsap.com/standard-license/). O bundle está em `assets/show.js`. A página estática usa caminhos relativos e pode ser servida pelo Pages a partir da raiz do repositório com o subcaminho `/cdm/apresentacao/`. A publicação usa a raiz da branch main no GitHub Pages. A versão original de sete cenas fica preservada na tag apresentacao-original.
 
 Com a prévia rodando, instale as dependências com `npm ci` e execute `npm run build`, `npm test` e `npm run evidence`. Para os testes e a captura, instale o Chromium do Playwright com `npx playwright install chromium` se ele ainda não estiver disponível. Execute os testes estáticos da raiz com `node --test tests/*.test.mjs`.
 

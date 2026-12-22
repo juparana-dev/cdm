@@ -37,7 +37,7 @@ try {
   const panelPromise = page.waitForEvent('popup');
   await page.keyboard.press('Shift+s');
   const panel = await panelPromise;
-  await panel.getByRole('heading', { name: 'Faturamento e notas fiscais' }).waitFor();
+  await panel.getByRole('heading', { name: 'Roadmap' }).waitFor();
   await panel.frameLocator('#preview').locator('#stage[data-step="7"]').waitFor();
   await panel.screenshot({ path: resolve(dir, 'modo-apresentador.png') });
   await context.close();

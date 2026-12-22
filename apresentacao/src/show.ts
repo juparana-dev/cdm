@@ -3,14 +3,14 @@ import { bindInput, bindings, type Action } from './input';
 import { fitStage } from './shell';
 
 const cues = [
-  ['Conceito e finalidade', 'Para que o CDM existe', 'Antes da demonstração, quero mostrar como uma necessidade da área vira um cadastro oficial de material no SAP. O CDM organiza esse caminho.'],
-  ['Conceito e finalidade', 'A necessidade nasce no negócio', 'Quem precisa do material pesquisa o que já existe e abre uma solicitação quando precisa de um novo cadastro. O formulário orienta o preenchimento.'],
-  ['Conceito e finalidade', 'Validação, aprovação e revisão', 'O CDM aplica regras ao longo do fluxo. Os responsáveis conferem os dados, podem pedir correção e aprovam. A revisão prepara o envio ao SAP.'],
-  ['Conceito e finalidade', 'O cadastro oficial fica no SAP', 'Depois da revisão, o cadastro segue para o SAP. No CDM, a área acompanha o retorno, consulta o histórico e encontra informações úteis para o dia a dia.'],
-  ['Delimitação do escopo', 'Até onde o CDM atua', 'Hoje o foco é materiais. A responsabilidade do CDM vai da solicitação ao acompanhamento do retorno do cadastro.'],
-  ['Delimitação do escopo', 'A fronteira de responsabilidade', 'O CDM organiza o fluxo de cadastro e disponibiliza consulta simplificada. O SAP mantém o registro oficial do material.'],
-  ['Delimitação do escopo', 'Faturamento e notas fiscais', 'Faturamento, emissão de notas fiscais e outras transações seguem seus próprios processos. A responsabilidade pela execução permanece com as áreas e fluxos correspondentes.'],
-  ['Delimitação do escopo', 'Um dado pode servir a vários processos', 'O material cadastrado pode ser usado pelo faturamento. Usar o mesmo dado não transfere a execução do processo. Agora vamos ver como o fluxo funciona no CDM.'],
+  ["Conceito e Finalidade","Abertura","Antes de demonstrar a ferramenta, quero contextualizar rapidamente o que é o CDM, qual é sua finalidade e até onde vai sua responsabilidade."],
+  ["Conceito e Finalidade","Apresentação do CDM","O CDM, Central de Dados Mestres, foi desenvolvido para simplificar e organizar o processo de cadastro no SAP. Atualmente, nosso foco está no cadastro de materiais."],
+  ["Conceito e Finalidade","Construção do fluxo","A proposta é que a área de negócio consiga solicitar um material sem precisar dominar toda a complexidade do cadastro no SAP.\n\nEssa solicitação passa por um processo de validação e aprovação, até estar preparada para integração com o SAP."],
+  ["Conceito e Finalidade","Conexão com o SAP","O SAP continua sendo nosso sistema oficial. O CDM funciona como um facilitador desse processo, trazendo padronização, controle e rastreabilidade desde a solicitação até o cadastro."],
+  ["Escopo e evolução","Escopo atual","Atualmente, o CDM está direcionado ao cadastro de materiais, dentro do domínio de MM. A ferramenta contempla desde a solicitação até a integração com o SAP, incluindo o acompanhamento e a consulta simplificada dos materiais."],
+  ["Escopo e evolução","Limites","É importante destacar que a atuação do CDM está restrita à governança dos dados mestres. Ele não substitui o SAP e não se propõe a executar processos transacionais, incluindo o faturamento."],
+  ["Escopo e evolução","Roadmap","Temos uma perspectiva de evolução dentro desse mesmo propósito, com a ampliação dos modelos de materiais, o aprimoramento das validações e, futuramente, a inclusão do cadastro de parceiros de negócios, o BP."],
+  ["Escopo e evolução","Transição","Com esse escopo estabelecido, vou demonstrar como a ferramenta funciona atualmente."],
 ] as const;
 
 const q = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
@@ -42,10 +42,9 @@ function runStage() {
     tl.fromTo(selector, { scaleX: 0 }, { scaleX: 1, duration }, at);
 
   tl.to({}, { duration: 7.06 }, 0);
-  reveal('.origin', .12, .33);
-  line('.track-in', .30, .56);
-  tl.fromTo('.signal', { x: 0, autoAlpha: 0 }, { x: 272, autoAlpha: 1, duration: .50 }, .32);
-  tl.to('.signal', { autoAlpha: 0, duration: .17 }, .74);
+  // A marca começa como assunto e se transforma na assinatura do colchete.
+  tl.fromTo('.governance', { autoAlpha: 0, y: -210, scale: 2.15 },
+    { autoAlpha: 1, y: -230, scale: 2.15, duration: .55 }, .22);
   // A geometria e os pivôs são do BrandLoader usado na inicialização
   // do CDM. A timeline controla um ciclo de 1,6 s do loader oficial.
   const ring = q('.cdm-bootstrap-structure').animate(
@@ -65,26 +64,33 @@ function runStage() {
   const loader = { time: 0 };
   tl.to(loader, {
     time: 1800,
-    duration: 1,
+    duration: .86,
     ease: 'none',
     onUpdate: () => {
       const elapsed = loader.time;
       kernel.currentTime = elapsed;
       ring.currentTime = Math.max(0, Math.min(1600, elapsed - 100));
     },
-  }, 1.06);
-
-  line('.track-out', 2.10, .57);
-  tl.fromTo('.signal', { x: 505, autoAlpha: 0 }, { x: 777, autoAlpha: 1, duration: .51, immediateRender: false }, 2.13);
-  tl.to('.signal', { autoAlpha: 0, duration: .13 }, 2.60);
-  reveal('.end', 2.49, .44, 0);
+  }, .20);
+  tl.set('.governance-lockup', { autoAlpha: 0 }, 0);
+  tl.to('.brand-loader', { autoAlpha: 0, duration: .28 }, 1.14);
+  reveal('.governance-lockup', 1.30, .36, 0);
+  tl.to('.governance', { y: 0, scale: 1, duration: .65 }, 1.14);
+  line('.track-in', 1.24, .58);
+  for (const [index, at] of [1.21, 1.43, 1.64].entries()) {
+    reveal(`.flow-item:nth-child(${index + 1})`, at, .32);
+  }
+  tl.fromTo('.flow-bracket', { autoAlpha: 0, scaleX: .87 }, { autoAlpha: 1, scaleX: 1, duration: .32 }, 1.68);
+  line('.track-out', 2.14, .51);
+  reveal('.endpoint', 2.49, .47, 0);
   tl.to('#concept', { autoAlpha: 0, duration: .23 }, 3.12);
   reveal('#scope', 3.36, .38);
-  tl.fromTo('.boundary', { scaleY: 0 }, { scaleY: 1, duration: .45 }, 4.12);
-  reveal('.foundation', 4.36, .40, 0);
-  reveal('.ops', 5.18, .49);
-  line('.usage-track', 6.11, .58);
-  tl.fromTo('.usage-node', { x: -543, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .60 }, 6.15);
+  reveal('.scope-limit', 4.19, .55);
+  reveal('.scope-next', 5.16, .64);
+  // Na transição para a demo, o olhar volta ao que existe hoje.
+  tl.to('.scope-next', { opacity: .7, duration: .48 }, 6.18);
+  tl.to('.scope-now', { backgroundColor: '#d9e6d3', duration: .48 }, 6.18);
+
 
   const state: State = { step: 0, paused: false, black: false, busy: false, started: null };
   const bound = (index: number) => Math.max(0, Math.min(cues.length - 1, index));
@@ -127,8 +133,11 @@ function runStage() {
     target = index;
     if (reduced.matches) return jump(index);
     state.busy = true;
+    const secondsPerBeat = (origin === 0 && pending === 1) || (origin === 1 && pending === 0)
+      ? 1.8 / .86
+      : .82;
     tween = tl.tweenTo(time(index), {
-      duration: Math.max(.12, Math.abs(tl.time() - time(index)) * (origin === 1 && pending === 2 || origin === 2 && pending === 1 ? 1.8 : .72)),
+      duration: Math.max(.12, Math.abs(tl.time() - time(index)) * secondsPerBeat),
       ease: 'none',
       onUpdate: () => {
         const visible = tl.time() >= 3.36 ? 4 : 0;
