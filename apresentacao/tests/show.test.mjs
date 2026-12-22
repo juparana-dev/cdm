@@ -131,3 +131,21 @@ test('movimento reduzido e contingência com rede externa bloqueada', async () =
     assert.equal(rect.y, 96);
   } finally { await page.close(); }
 });
+test('palco em retrato preserva o estado ao girar e oferece avanço por toque', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  try {
+    await page.goto(new URL('?etapa=3', url).href);
+    assert.equal(await stage(page).getAttribute('data-layout'), 'portrait');
+    const stageBg = await stage(page).evaluate((el) => getComputedStyle(el).backgroundColor);
+    assert.equal(await page.locator('html').evaluate((el) => getComputedStyle(el).backgroundColor), stageBg);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+    await page.getByRole('button', { name: 'Avançar' }).tap();
+    await waitStep(page, 4);
+    await page.waitForTimeout(270);
+    await page.getByRole('button', { name: 'Voltar' }).tap();
+    await waitStep(page, 3);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.waitForFunction(() => document.querySelector('#stage').dataset.layout === 'landscape');
+    await waitStep(page, 3);
+  } finally { await page.close(); }
+});

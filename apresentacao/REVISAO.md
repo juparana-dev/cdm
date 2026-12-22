@@ -12,7 +12,7 @@ Execute `node servir.mjs` nesta pasta e abra [o palco](http://127.0.0.1:4178/cdm
 | Shift+S | Abrir o modo apresentador |
 | Shift+Home | Reiniciar |
 
-Use a janela do palco no projetor e o painel no monitor de Pedro. Em tela única, alterne as janelas pelo sistema operacional. O palco recebe as teclas do passador quando está em foco. A interface emula os mapeamentos de seta e Page Up/Down do Workshop.
+Use a janela do palco no projetor e o painel no monitor de Pedro. Na vertical, o fluxo é empilhado e o escopo aparece em uma coluna. Em tela sensível ao toque, a apresentação oferece os botões Voltar e Avançar. Em tela única, alterne as janelas pelo sistema operacional. O palco recebe as teclas do passador quando está em foco. A interface emula os mapeamentos de seta e Page Up/Down do Workshop.
 
 ## Design e fontes
 

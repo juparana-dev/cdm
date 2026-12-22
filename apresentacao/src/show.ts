@@ -34,7 +34,9 @@ if (role === 'apresentador') runPresenter();
 else runStage();
 
 function runStage() {
-  fitStage(stage);
+  const controls = q('#touch-controls');
+  controls.hidden = role === 'previa';
+  fitStage(stage, controls);
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut', lazy: false } });
   const reveal = (selector: string, at: number, duration = .45, y = 12) =>
     tl.fromTo(selector, { autoAlpha: 0, y }, { autoAlpha: 1, y: 0, duration }, at);
@@ -200,6 +202,9 @@ function runStage() {
   if (role === 'previa') return;
   reduced.addEventListener('change', () => { if (reduced.matches && state.busy) jump(target); });
   bindInput(dispatch);
+  for (const button of controls.querySelectorAll<HTMLButtonElement>('button[data-action]')) {
+    button.addEventListener('click', () => dispatch(button.dataset.action as Action));
+  }
   if (channel) channel.onmessage = ({ data }: MessageEvent<Wire>) => {
     if (data?.type === 'hello') paint(tl.time() >= 3.36 ? 4 : 0);
     if (data?.type === 'action' && Object.hasOwn(bindings, data.action)) dispatch(data.action);
