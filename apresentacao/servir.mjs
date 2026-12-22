@@ -16,6 +16,8 @@ const files = new Map([
   ['index.html', 'text/html; charset=utf-8'],
   ['show.css', 'text/css; charset=utf-8'],
   ['assets/show.js', 'text/javascript; charset=utf-8'],
+  ['assets/Magistral-Book.woff2', 'font/woff2'],
+  ['assets/Magistral-Bold.woff2', 'font/woff2'],
   ['assets/manrope-latin-wght-normal.woff2', 'font/woff2'],
   ['assets/montserrat-latin-wght-normal.woff2', 'font/woff2'],
   ['assets/logo-jup.svg', 'image/svg+xml'],

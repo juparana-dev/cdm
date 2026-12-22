@@ -22,7 +22,7 @@ O fluxo foi conferido no repositório funcional em `9503d6ac3c673816d03cae3f3cb5
 
 ## Tipografia
 
-A prévia privada usa Magistral da pasta indicada por Pedro. Para ativá-la localmente, defina a variável `CDM_FONT_DIR` com o caminho da pasta de fontes antes de iniciar. A variável é opcional. A branch e o pacote usam Montserrat e Manrope do Workshop, com as licenças SIL OFL incluídas. A distribuição da Magistral no Pages depende da licença web aplicável. [Licenciamento Magistral](https://www.paratype.com/fonts/pt/magistral).
+O GitHub Pages usa Magistral Book e Bold, com licença web para esse endereço confirmada pela Juparanã. Montserrat e Manrope permanecem como fontes de reserva, com as licenças SIL OFL incluídas. A variável opcional `CDM_FONT_DIR` permite apontar o servidor local para outra cópia licenciada das mesmas fontes.
 
 ## Engenharia e revisão
 

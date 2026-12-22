@@ -1,6 +1,8 @@
 @font-face{font-family:Montserrat;src:url(assets/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:block}
 @font-face{font-family:Manrope;src:url(assets/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:block}
-:root{--display:Montserrat,sans-serif;--text:Manrope,sans-serif;--ivory:#f4f1e8;--paper:#fbfaf6;--ink:#1f2a24;--green:#355f31;--accent:#eeb41e;--mute:#5d665f;font-family:var(--text);color:var(--ink);background:var(--ivory);font-synthesis:none;color-scheme:light}
+@font-face{font-family:Magistral;src:url(assets/Magistral-Book.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:Magistral;src:url(assets/Magistral-Bold.woff2) format("woff2");font-weight:650 800;font-display:block}
+:root{--display:Magistral,Montserrat,sans-serif;--text:Magistral,Manrope,sans-serif;--ivory:#f4f1e8;--paper:#fbfaf6;--ink:#1f2a24;--green:#355f31;--accent:#eeb41e;--mute:#5d665f;font-family:var(--text);color:var(--ink);background:var(--ivory);font-synthesis:none;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;overflow:hidden}[hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #stage{position:fixed;inset:0 auto auto 0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--ivory);isolation:isolate;visibility:hidden;user-select:none}
