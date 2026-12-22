@@ -10,6 +10,6 @@ const html = readFileSync(resolve(here, "..", "apresentacao", "index.html"), "ut
 test("presentation is served directly without a browser decompression bootstrap", () => {
   assert.equal(html.includes("DecompressionStream"), false);
   assert.equal(html.includes("presentation.bin"), false);
-  assert.match(html, /data-scene="1"/);
-  assert.match(html, /data-scene="7"/);
+  assert.match(html, /id="concept"/);
+  assert.match(html, /id="scope"/);
 });

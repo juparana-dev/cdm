@@ -16,33 +16,22 @@ test("timeline wrapper makes the brand area open Presentation and replaces all l
   assert.match(wrapper,/data-cdm-presentation-link/);
 });
 
-test("presentation contains seven approved scenes and no technical leakage",()=>{
-  const html=read("apresentacao/index.html");
-  assert.equal((html.match(/data-scene="\d"/g)||[]).length,7);
-  for(const term of ["Supabase","Lovable","OData","Edge Function","MTART","MEINS","EKGRP"]) assert.equal(html.includes(term),false);
+test("presentation contains two executive scenes and avoids technical details", () => {
+  const html = read("apresentacao/index.html");
+  assert.equal((html.match(/class="scene"/g) || []).length, 2);
+  assert.match(html, /Conceito e finalidade/);
+  assert.match(html, /Delimitação do escopo/);
+  for (const term of ["Supabase", "Lovable", "OData", "Edge Function", "MTART", "MEINS", "EKGRP"]) {
+    assert.equal(html.includes(term), false);
+  }
 });
 
-test("presentation is TV-first and has no visible navbar or side dots",()=>{
-  const html=read("apresentacao/index.html");
-  assert.doesNotMatch(html,/<header/);
-  assert.doesNotMatch(html,/class="nav"/);
-  assert.doesNotMatch(html,/side-nav/);
-  assert.match(html,/width:min\(1500px,100%\)/);
-  assert.doesNotMatch(html,/scroll-snap-type:y mandatory/);
-  assert.match(html,/scroll-snap-type:y proximity/);
-  assert.match(html,/IntersectionObserver/);
-});
-
-test("presentation uses the approved motion vocabulary and timings",()=>{
-  const html=read("apresentacao/index.html");
-  assert.match(html,/Assinatura orquestrada/);
-  assert.match(html,/\.9s cubic-bezier/);
-  assert.match(html,/1\.14s cubic-bezier/);
-  assert.match(html,/\.68s cubic-bezier/);
-  const loader=read("apresentacao/assets/cdm-loader-symmetric.svg");
-  assert.match(loader,/governedCircuit/);
-  assert.match(loader,/2200ms linear infinite/);
-  assert.match(loader,/data-loader-layer="structure"/);
-  assert.match(loader,/data-loader-layer="database"/);
-  assert.match(loader,/transform="translate\(0 -60\)"/);
+test("presentation uses a clean widescreen stage with local assets", () => {
+  const html = read("apresentacao/index.html");
+  const css = read("apresentacao/show.css");
+  assert.doesNotMatch(html, /(?:src|href)="https?:\/\/(?!cdm\.juparana\.com\.br\/)/);
+  assert.match(css, /width:1920px;height:1080px/);
+  assert.match(css, /body\{margin:0;overflow:hidden\}/);
+  assert.match(html, /<main id="presenter" hidden>/);
+  assert.match(html, /<script src="assets\/show\.js"><\/script>/);
 });

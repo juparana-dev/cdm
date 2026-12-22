@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict';
+import { test, before, after } from 'node:test';
+import { url, launch, waitStep, errorsOn, stage } from './browser.mjs';
+
+let browser;
+before(async () => { browser = await launch(); });
+after(async () => { await browser?.close(); });
+const settle = () => new Promise((resolve) => setTimeout(resolve, 265));
+
+test('duas cenas, oito estados e ida e volta com setas e passador', async () => {
+  const page = await browser.newPage();
+  try {
+    const errors = errorsOn(page);
+    await page.goto(url);
+    assert.equal(await page.locator('#stage .scene').count(), 2);
+    assert.equal(await page.getByRole('img', { name: 'Juparanã' }).isVisible(), true);
+    assert.equal(await page.locator('.cdm-bootstrap-structure').count(), 1);
+    assert.equal(await page.locator('.governance svg').evaluate((svg) => svg.querySelector('style')), null);
+    for (let i = 1; i < 8; i++) {
+      await page.keyboard.press(i % 2 ? 'PageDown' : 'ArrowRight');
+      await waitStep(page, i);
+      assert.equal(await page.locator('#scope').getAttribute('aria-hidden'), String(i < 4));
+      assert.equal(await page.locator('#concept').getAttribute('aria-hidden'), String(i >= 4));
+      await settle();
+    }
+    await page.keyboard.press('ArrowDown');
+    await waitStep(page, 7);
+    for (let i = 6; i >= 0; i--) {
+      await page.keyboard.press(i % 2 ? 'PageUp' : 'ArrowLeft');
+      await waitStep(page, i);
+      await settle();
+    }
+    assert.deepEqual(errors, []);
+  } finally { await page.close(); }
+});
+
+test('inversão em curso, antirrepetição, pausa, tela preta e tela cheia', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(url);
+    await waitStep(page, 0);
+    await page.keyboard.down('ArrowRight');
+    await page.keyboard.down('ArrowRight');
+    await page.keyboard.up('ArrowRight');
+    await page.waitForFunction(() => document.querySelector('#stage').dataset.busy === 'true');
+    await page.keyboard.press('ArrowLeft');
+    await waitStep(page, 0);
+    await settle();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Space');
+    assert.equal(await stage(page).getAttribute('data-paused'), 'true');
+    await page.waitForTimeout(850);
+    assert.equal(await stage(page).getAttribute('data-step'), '0');
+    assert.equal(await stage(page).getAttribute('data-busy'), 'true');
+    await page.keyboard.press('p');
+    await waitStep(page, 1);
+    await page.keyboard.press('b');
+    assert.equal(await page.locator('#blackout').isVisible(), true);
+    await page.keyboard.press('PageDown');
+    assert.equal(await page.locator('#blackout').isVisible(), false);
+    await waitStep(page, 1);
+    await page.keyboard.press('f');
+    await page.waitForFunction(() => !!document.fullscreenElement);
+    await page.waitForTimeout(230);
+    await page.keyboard.press('f');
+    await page.waitForFunction(() => !document.fullscreenElement);
+    await page.keyboard.press('Shift+Home');
+    await waitStep(page, 0);
+  } finally { await page.close(); }
+});
+
+test('modo apresentador sincroniza notas, prévia e controles', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(url);
+    const popupPromise = page.waitForEvent('popup');
+    await page.keyboard.press('Shift+s');
+    const panel = await popupPromise;
+    const errors = errorsOn(panel);
+    await panel.getByRole('heading', { name: 'Para que o CDM existe' }).waitFor();
+    assert.equal(await page.locator('#presenter').isVisible(), false);
+    await panel.frameLocator('#preview').locator('#stage[data-step="1"]').waitFor();
+    await panel.getByRole('button', { name: 'Avançar' }).click();
+    await waitStep(page, 1);
+    await panel.getByRole('heading', { name: 'A necessidade nasce no negócio' }).waitFor();
+    await panel.getByRole('button', { name: 'Tela preta' }).click();
+    await page.locator('#blackout').waitFor();
+    assert.equal(await panel.locator('#blackout').isVisible(), false);
+    await panel.getByRole('button', { name: 'Reiniciar' }).click();
+    await waitStep(page, 0);
+    assert.deepEqual(errors, []);
+  } finally { await page.context().close(); }
+});
+
+test('movimento reduzido e contingência com rede externa bloqueada', async () => {
+  const page = await browser.newPage({ viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' });
+  try {
+    const external = [];
+    await page.route('**/*', (route) => {
+      if (new URL(route.request().url()).origin === new URL(url).origin) return route.continue();
+      external.push(route.request().url());
+      return route.abort();
+    });
+    await page.goto(url);
+    await page.keyboard.press('PageDown');
+    await waitStep(page, 1);
+    assert.equal(await stage(page).getAttribute('data-busy'), 'false');
+    assert.deepEqual(external, []);
+    assert.equal(await page.locator('#stage img').evaluateAll((images) => images.every((img) => img.complete && img.naturalWidth)), true);
+    const rect = await stage(page).boundingBox();
+    assert.equal(rect.width, 1024);
+    assert.equal(rect.height, 576);
+    assert.equal(rect.y, 96);
+  } finally { await page.close(); }
+});
