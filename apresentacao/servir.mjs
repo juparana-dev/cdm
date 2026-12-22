@@ -21,6 +21,7 @@ const files = new Map([
   ['assets/manrope-latin-wght-normal.woff2', 'font/woff2'],
   ['assets/montserrat-latin-wght-normal.woff2', 'font/woff2'],
   ['assets/logo-jup.svg', 'image/svg+xml'],
+  ['assets/logo-sap.svg', 'image/svg+xml'],
   ['assets/cdm-horizontal-sigla.svg', 'image/svg+xml'],
   ['assets/cdm-symbol.svg', 'image/svg+xml'],
 ]);

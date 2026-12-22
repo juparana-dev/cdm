@@ -21,8 +21,7 @@
 .flow-track{position:absolute;top:66px;height:4px;background:var(--green);transform-origin:left;left:12.5%}
 .track-in{width:50%}.track-out{left:62.5%;width:25%}
 .endpoint{align-self:start;justify-self:center;width:270px;min-height:136px;display:grid;align-content:center;justify-items:center;padding:12px 20px;border-radius:10px;background:var(--green);color:var(--paper)}
-.endpoint strong{font:700 63px/.99 var(--display)}
-.endpoint small{font:650 24px/1.25 var(--text);margin-top:10px}
+.endpoint img{display:block;width:148px;height:auto}
 .flow-bracket{position:absolute;left:5%;width:65%;top:219px;height:33px;border:3px solid #698664;border-top:0;transform-origin:center top}
 .governance{position:absolute;top:275px;left:37.5%;width:240px;margin-left:-120px}
 .governance img{display:block;width:100%;height:84px;object-fit:contain}
@@ -75,8 +74,7 @@ body.presenter-mode{background:var(--paper);min-height:100vh;overflow:auto}
 [data-layout=portrait] .flow-dot{left:7px;top:56px}
 [data-layout=portrait] .flow-track{left:17px;top:66px;width:268px;rotate:90deg}
 [data-layout=portrait] .track-out{top:334px;width:130px}
-[data-layout=portrait] .endpoint{display:grid;justify-self:start;justify-items:start;width:312px;min-height:118px;padding:15px 23px;margin-top:12px}
-[data-layout=portrait] .endpoint small{font-size:30px;margin-top:5px}
+[data-layout=portrait] .endpoint{display:grid;justify-self:start;justify-items:center;width:312px;min-height:118px;padding:15px 23px;margin-top:12px}
 [data-layout=portrait] .flow-bracket{left:65%;top:28px;width:35px;height:350px;border:3px solid #698664;border-left:0;transform-origin:left center}
 [data-layout=portrait] .governance{left:83%;top:163px;width:230px;margin-left:-115px}
 [data-layout=portrait] .brand-loader{margin-left:-132px;top:34px}
