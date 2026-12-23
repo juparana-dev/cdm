@@ -7,19 +7,25 @@ before(async () => { browser = await launch(); });
 after(async () => { await browser?.close(); });
 const settle = () => new Promise((resolve) => setTimeout(resolve, 265));
 
-test('duas cenas, oito estados e ida e volta com setas e passador', async () => {
+test('três cenas, doze estados e ida e volta com setas e passador', async () => {
   const page = await browser.newPage();
   try {
     const errors = errorsOn(page);
     await page.goto(url);
-    assert.equal(await page.locator('#stage .scene').count(), 2);
+    assert.equal(await page.locator('#stage .scene').count(), 3);
     assert.equal(await page.getByRole('img', { name: 'Juparanã' }).isVisible(), true);
     assert.equal(await page.locator('.governance img').count(), 1);
     assert.equal(await page.locator('.flow-item').count(), 4);
-    for (let i = 1; i < 8; i++) {
+    for (let i = 1; i < 12; i++) {
       await page.keyboard.press(i % 2 ? 'PageDown' : 'ArrowRight');
       await waitStep(page, i);
-      assert.equal(await page.locator('#scope').getAttribute('aria-hidden'), String(i < 4));
+      assert.equal(await page.locator('#scope').getAttribute('aria-hidden'), String(i < 4 || i >= 8));
+      assert.equal(await page.locator('#value').getAttribute('aria-hidden'), String(i < 8));
+      if (i >= 8) {
+        assert.equal(await page.locator('.gains li:visible').count(), i === 8 ? 1 : 3);
+        assert.equal(await page.locator('.audience').isVisible(), i >= 10);
+        assert.equal(await page.locator('.steps').isVisible(), i === 11);
+      }
       assert.equal(await page.locator('#concept').getAttribute('aria-hidden'), String(i >= 4));
       if (i === 1) assert.equal(await page.getByText('Solicitação', { exact: true }).isVisible(), false);
       if (i === 2) {
@@ -28,13 +34,13 @@ test('duas cenas, oito estados e ida e volta com setas e passador', async () => 
       }
       if (i === 3) assert.equal(await page.locator('.endpoint').isVisible(), true);
       if (i === 4 || i === 5) assert.equal(await page.locator('.scope-next').isVisible(), false);
-      if (i === 5) assert.equal(await page.locator('.scope-limit').isVisible(), true);
+      if (i === 5) assert.equal(await page.locator('#scope .scope-limit').isVisible(), true);
       if (i === 6) assert.equal(await page.locator('.scope-next').isVisible(), true);
       await settle();
     }
     await page.keyboard.press('ArrowDown');
-    await waitStep(page, 7);
-    for (let i = 6; i >= 0; i--) {
+    await waitStep(page, 11);
+    for (let i = 10; i >= 0; i--) {
       await page.keyboard.press(i % 2 ? 'PageUp' : 'ArrowLeft');
       await waitStep(page, i);
       if (i === 1) assert.equal(await page.getByText('Solicitação', { exact: true }).isVisible(), false);
@@ -44,7 +50,7 @@ test('duas cenas, oito estados e ida e volta com setas e passador', async () => 
       }
       if (i === 3) assert.equal(await page.locator('.endpoint').isVisible(), true);
       if (i === 4 || i === 5) assert.equal(await page.locator('.scope-next').isVisible(), false);
-      if (i === 5) assert.equal(await page.locator('.scope-limit').isVisible(), true);
+      if (i === 5) assert.equal(await page.locator('#scope .scope-limit').isVisible(), true);
       if (i === 6) assert.equal(await page.locator('.scope-next').isVisible(), true);
       await settle();
     }
@@ -148,4 +154,21 @@ test('palco em retrato preserva o estado ao girar e oferece avanço por toque', 
     await page.waitForFunction(() => document.querySelector('#stage').dataset.layout === 'landscape');
     await waitStep(page, 3);
   } finally { await page.close(); }
+});
+
+test('terceira cena sincroniza a prévia e encerra com a demonstração', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  try {
+    await page.goto(new URL('?etapa=10', url).href);
+    const popup = page.waitForEvent('popup');
+    await page.keyboard.press('Shift+s');
+    const panel = await popup;
+    await panel.getByRole('heading', { name: 'Público' }).waitFor();
+    await panel.frameLocator('#preview').locator('#stage[data-step="11"]').waitFor();
+    await panel.getByRole('button', { name: 'Avançar' }).click();
+    await waitStep(page, 11);
+    await panel.getByText('Demonstração no CDM').waitFor();
+    assert.equal(await panel.locator('#current-scene').textContent(), 'Valor para o negócio · 4/4');
+    assert.match(await panel.locator('#notes').textContent(), /primeiros cadastros/);
+  } finally { await page.context().close(); }
 });

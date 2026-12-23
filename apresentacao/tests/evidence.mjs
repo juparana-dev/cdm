@@ -8,7 +8,7 @@ const browser = await launch();
 try {
   for (const [width, height] of [[1366, 768], [1920, 1080], [2560, 1440]]) {
     const page = await browser.newPage({ viewport: { width, height } });
-    for (let index = 0; index < 8; index++) {
+    for (let index = 0; index < 12; index++) {
       const frame = new URL(url);
       frame.searchParams.set('etapa', String(index));
       await page.goto(frame.href);
@@ -26,19 +26,19 @@ try {
   const movie = page.video();
   await page.goto(url);
   await waitStep(page, 0);
-  for (let index = 1; index < 8; index++) {
+  for (let index = 1; index < 12; index++) {
     await page.keyboard.press('ArrowRight');
     await waitStep(page, index);
     await page.waitForTimeout(580);
   }
   await page.keyboard.press('ArrowLeft');
-  await waitStep(page, 6);
+  await waitStep(page, 10);
   await page.waitForTimeout(750);
   const panelPromise = page.waitForEvent('popup');
   await page.keyboard.press('Shift+s');
   const panel = await panelPromise;
-  await panel.getByRole('heading', { name: 'Roadmap' }).waitFor();
-  await panel.frameLocator('#preview').locator('#stage[data-step="7"]').waitFor();
+  await panel.getByRole('heading', { name: 'Público' }).waitFor();
+  await panel.frameLocator('#preview').locator('#stage[data-step="11"]').waitFor();
   await panel.screenshot({ path: resolve(dir, 'modo-apresentador.png') });
   await context.close();
   await movie.saveAs(resolve(dir, 'coreografia.webm'));

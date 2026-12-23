@@ -10,7 +10,11 @@ const cues = [
   ["Escopo e evolução","Escopo atual","Atualmente, o CDM está direcionado ao cadastro de materiais, dentro do domínio de MM. A ferramenta contempla desde a solicitação até a integração com o SAP, incluindo o acompanhamento e a consulta simplificada dos materiais."],
   ["Escopo e evolução","Limites","É importante destacar que a atuação do CDM está restrita à governança dos dados mestres. Ele não substitui o SAP e não se propõe a executar processos transacionais, incluindo o faturamento."],
   ["Escopo e evolução","Roadmap","Temos uma perspectiva de evolução dentro desse mesmo propósito, com a ampliação dos modelos de materiais, o aprimoramento das validações e, futuramente, a inclusão do cadastro de parceiros de negócios, o BP."],
-  ["Escopo e evolução","Transição","Com esse escopo estabelecido, vou demonstrar como a ferramenta funciona atualmente."],
+  ["Escopo e evolução","Transição","Olhando para o cadastro de materiais que temos hoje, o que muda na rotina de quem faz o pedido?"],
+  ["Valor para o negócio","Menos erros e retrabalho","Imagine que falte uma informação no pedido de um material. Quanto antes a área identificar essa pendência, menor a chance de precisar refazer a solicitação."],
+  ["Valor para o negócio","Agilidade e controle","Com os dados conferidos desde o início, a solicitação pode avançar com menos idas e vindas. Pelo histórico, dá para acompanhar em que etapa ela está e quem aprovou o pedido."],
+  ["Valor para o negócio","Público","Quem sente essa diferença no dia a dia são as áreas de negócio. A própria pessoa que pediu o material consegue acompanhar o andamento e consultar o cadastro."],
+  ["Valor para o negócio","Próximos passos","Vamos ampliar os modelos de materiais, validar o fluxo com as áreas e acompanhar as equipes nos primeiros cadastros. Agora vou mostrar como funciona uma solicitação no CDM."],
 ] as const;
 
 const q = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
@@ -43,7 +47,7 @@ function runStage() {
   const line = (selector: string, at: number, duration: number) =>
     tl.fromTo(selector, { scaleX: 0 }, { scaleX: 1, duration }, at);
 
-  tl.to({}, { duration: 7.06 }, 0);
+  tl.to({}, { duration: cues.length - 1 + .06 }, 0);
   // A marca começa como assunto e se transforma na assinatura do colchete.
   tl.fromTo('.governance', { autoAlpha: 0, y: -210, scale: 2.15 },
     { autoAlpha: 1, y: -230, scale: 2.15, duration: .55 }, .22);
@@ -87,12 +91,23 @@ function runStage() {
   reveal('.endpoint', 2.49, .47, 0);
   tl.to('#concept', { autoAlpha: 0, duration: .23 }, 3.12);
   reveal('#scope', 3.36, .38);
-  reveal('.scope-limit', 4.19, .55);
+  reveal('#scope .scope-limit', 4.19, .55);
   reveal('.scope-next', 5.16, .64);
-  // Na transição para a demo, o olhar volta ao que existe hoje.
+  // Na transição para os ganhos, o olhar volta ao que existe hoje.
   tl.to('.scope-next', { opacity: .7, duration: .48 }, 6.18);
   tl.to('.scope-now', { backgroundColor: '#d9e6d3', duration: .48 }, 6.18);
 
+
+  tl.to('#scope', { autoAlpha: 0, duration: .23 }, 7.12);
+  reveal('#value', 7.36, .38);
+  reveal('.gains li:nth-child(2)', 8.16);
+  reveal('.gains li:nth-child(3)', 8.42);
+  reveal('.audience', 9.19, .55);
+  reveal('.steps', 10.12, .32, 0);
+  line('.steps .flow-track', 10.24, .58);
+  for (const [index, at] of [10.21, 10.43, 10.64].entries()) {
+    reveal(`.steps li:nth-child(${index + 1})`, at, .32);
+  }
 
   const state: State = { step: 0, paused: false, black: false, busy: false, started: null };
   const bound = (index: number) => Math.max(0, Math.min(cues.length - 1, index));
@@ -102,17 +117,19 @@ function runStage() {
   let tween: gsap.core.Tween | undefined;
   let panel: Window | null = null;
   let settled = -Infinity;
-  const paint = (visibleStep = state.step) => {
+  const scenes = [q('#concept'), q('#scope'), q('#value')];
+  const visibleScene = () => tl.time() >= 7.36 ? 2 : tl.time() >= 3.36 ? 1 : 0;
+  const paint = () => {
     stage.dataset.step = String(state.step);
     stage.dataset.target = String(target);
     stage.dataset.busy = String(state.busy);
     stage.dataset.paused = String(state.paused);
 
-    const second = visibleStep >= 4;
-    for (const [id, hidden] of [['#concept', second], ['#scope', !second]] as const) {
-      q(id).inert = hidden;
-      q(id).setAttribute('aria-hidden', String(hidden));
-    }
+    const active = visibleScene();
+    scenes.forEach((scene, index) => {
+      scene.inert = index !== active;
+      scene.setAttribute('aria-hidden', String(scene.inert));
+    });
     blackout.hidden = !state.black;
     stage.inert = state.black;
     channel?.postMessage({ type: 'state', state } satisfies Wire);
@@ -142,17 +159,15 @@ function runStage() {
       duration: Math.max(.12, Math.abs(tl.time() - time(index)) * secondsPerBeat),
       ease: 'none',
       onUpdate: () => {
-        const visible = tl.time() >= 3.36 ? 4 : 0;
-
-        if ((q('#scope').getAttribute('aria-hidden') === 'true') === Boolean(visible)) paint(visible);
+        if (scenes[visibleScene()].inert) paint();
       },
       onComplete: () => finish(index),
     });
-    paint(tl.time() >= 3.36 ? 4 : 0);
+    paint();
   };
   const hold = () => {
     tween?.paused(state.black || state.paused);
-    paint(tl.time() >= 3.36 ? 4 : 0);
+    paint();
   };
   function dispatch(action: Action) {
     if (action === 'presenter') {
@@ -206,7 +221,7 @@ function runStage() {
     button.addEventListener('click', () => dispatch(button.dataset.action as Action));
   }
   if (channel) channel.onmessage = ({ data }: MessageEvent<Wire>) => {
-    if (data?.type === 'hello') paint(tl.time() >= 3.36 ? 4 : 0);
+    if (data?.type === 'hello') paint();
     if (data?.type === 'action' && Object.hasOwn(bindings, data.action)) dispatch(data.action);
   };
 }

@@ -31,7 +31,18 @@
 .cdm-bootstrap-structure,.cdm-bootstrap-db{transform-box:view-box}
 .cdm-bootstrap-structure{transform-origin:500px 500px}
 .cdm-bootstrap-db{transform-origin:500px 560px}
-#scope .heading{top:213px}
+#scope .heading,#value .heading{top:213px}
+.value-layout{position:absolute;top:402px;left:125px;right:125px}
+.gains{padding:32px 44px 40px;border-radius:10px}
+.value-layout :is(ul,ol){display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;margin:0}
+.gains li{font:700 48px/1.08 var(--display);letter-spacing:-.02em}
+.gains li+li{border-left:1px solid #9ba596;padding-left:58px}
+.audience.scope-limit{position:static;border:0;padding:32px 0 40px}
+.steps{position:relative;border-top:1px solid #a5ae9e;padding-top:30px}
+.steps li{position:relative;padding-top:44px;font:700 34px/1.2 var(--display);color:var(--green)}
+.steps .flow-track{top:92px;left:11px;width:66.666%}
+.steps .flow-dot{left:0;top:0}
+.steps li:first-child .flow-dot{background:var(--accent)}
 .scope-layout{position:absolute;top:402px;left:125px;right:125px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .scope-layout article{min-height:415px;padding:38px 44px;border-radius:10px}
 .scope-now{background:#e1eadc;border:1px solid #e1eadc;color:var(--green)}
@@ -86,3 +97,13 @@ body.presenter-mode{background:var(--paper);min-height:100vh;overflow:auto}
 [data-layout=portrait] .scope-lead{font-size:39px;margin:16px 0 17px}
 [data-layout=portrait] .scope-details{font-size:33px;padding-top:14px}
 [data-layout=portrait] .scope-limit{top:1292px;left:80px;right:80px;gap:20px;font-size:35px}
+
+[data-layout=portrait] .value-layout{top:462px;left:80px;right:80px}
+[data-layout=portrait] .value-layout :is(ul,ol){grid-template-columns:1fr}
+[data-layout=portrait] .gains li{font-size:46px;padding:20px 0 14px}
+[data-layout=portrait] .gains br{display:none}
+[data-layout=portrait] .gains li+li{border:0;border-top:1px solid #9ba596}
+[data-layout=portrait] .audience{padding:48px 0}
+[data-layout=portrait] .steps li{padding:0 0 40px 64px;font-size:42px}
+[data-layout=portrait] .steps .flow-dot{top:14px}
+[data-layout=portrait] .steps .flow-track{top:108px;width:181px;left:11px}

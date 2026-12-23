@@ -16,9 +16,9 @@ test("timeline wrapper makes the brand area open Presentation and replaces all l
   assert.match(wrapper,/data-cdm-presentation-link/);
 });
 
-test("presentation contains two executive scenes and avoids technical details", () => {
+test("presentation contains three executive scenes and avoids technical details", () => {
   const html = read("apresentacao/index.html");
-  assert.equal((html.match(/class="scene"/g) || []).length, 2);
+  assert.equal((html.match(/class="scene"/g) || []).length, 3);
   assert.match(html, /Conceito e Finalidade/);
   assert.match(html, /Escopo e <span>evolução/);
   for (const term of ["Supabase", "Lovable", "OData", "Edge Function", "MTART", "MEINS", "EKGRP"]) {

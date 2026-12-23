@@ -36,7 +36,25 @@ Temos uma perspectiva de evolução dentro desse mesmo propósito, com a amplia�
 
 ### Transição
 
-Com esse escopo estabelecido, vou demonstrar como a ferramenta funciona atualmente.
+Olhando para o cadastro de materiais que temos hoje, o que muda na rotina de quem faz o pedido?
+
+## 3. Valor para o negócio
+
+### Menos erros e retrabalho
+
+Imagine que falte uma informação no pedido de um material. Quanto antes a área identificar essa pendência, menor a chance de precisar refazer a solicitação.
+
+### Agilidade e controle
+
+Com os dados conferidos desde o início, a solicitação pode avançar com menos idas e vindas. Pelo histórico, dá para acompanhar em que etapa ela está e quem aprovou o pedido.
+
+### Público
+
+Quem sente essa diferença no dia a dia são as áreas de negócio. A própria pessoa que pediu o material consegue acompanhar o andamento e consultar o cadastro.
+
+### Próximos passos
+
+Vamos ampliar os modelos de materiais, validar o fluxo com as áreas e acompanhar as equipes nos primeiros cadastros. Agora vou mostrar como funciona uma solicitação no CDM.
 
 ## Demonstração · 3 a 5 minutos
 
